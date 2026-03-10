@@ -1,0 +1,75 @@
+<div class="container">
+  <div class="display-4 text-center">Cadastro de Cliente</div>
+
+<form [formGroup]="formGroupClient" (ngSubmit)="save()">
+    <div class="mb-3">
+      <label for="inputName" class="form-label">Nome</label>
+      <input formControlName="nome" type="text" class="form-control" id="inputName" />
+    </div>
+
+    <div class="mb-3">
+      <label for="inputDescription" class="form-label">Data de Nascimento</label>
+      <input formControlName="data" type="date" class="form-control" id="inputDescription" />
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">CPF</label>
+      <input formControlName="cpf" type="text" class="form-control" id="inputPrice" />
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">Telefone</label>
+      <input formControlName="telefone" type="text" class="form-control" id="inputPrice" />
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">Email</label>
+      <input formControlName="email" type="text" class="form-control" id="inputPrice" />
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">Estado Civil</label>
+      <select formControlName="estadocivil" class="form-select" aria-label="Default select example">
+     
+        <option >Solteiro</option>
+        <option >Casado</option>
+      </select>
+    </div>
+
+
+    <div class="mb-3">
+      <label for="inputPrice" class="form-label">Endereço</label>
+      <input formControlName="endereco" type="text" class="form-control" id="inputPrice" />
+    </div>
+
+    <button (click)="save()" type="submit" class="btn btn-primary">Salvar</button>
+  </form>
+  <br>
+  Total de Clientes : {{ clients.length }}
+  <br>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Nome</th>
+        <th scope="col">Data de Nascimento</th>
+        <th scope="col">CPF</th>
+        <th scope="col">Telefone</th>
+        <th scope="col">Email</th>
+        <th scope="col">Estado Civil</th>
+        <th scope="col">Endereço</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of clients">
+        <td>{{ p.nome }}</td>
+        <td>{{ p.data }}</td>
+        <td>{{ p.cpf }}</td>
+        <td>{{ p.telefone }}</td>
+        <td>{{ p.email }}</td>
+        <td>{{ p.estadocivil }}</td>
+        <td>{{ p.endereco }}</td>
+
+      </tr>
+    </tbody>
+  </table>
+</div>
